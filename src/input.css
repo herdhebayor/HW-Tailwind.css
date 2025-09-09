@@ -1,0 +1,107 @@
+@import "tailwindcss"; 
+
+
+
+@theme {
+    --color-brightRed: hsl(12, 88%, 59%);
+	--color-brightRedLight: hsl(12, 88%, 69%);
+	--color-brightRedSupLight: hsl(12, 88%, 95%);
+	--color-darkBlue: hsl(228, 39%, 23%);
+	--color-darkGrayishBlue: hsl(227, 12%, 61%);
+	--color-veryDarkBlue: hsl(233, 12%, 13%);
+	--color-veryPaleRed: hsl(13, 100%, 96%);
+	--color-veryLightGray: hsl(0, 0%, 98%);
+
+    --width-sm: 480px;
+    --width-md: 768px;
+    --width-lg: 976px;
+    --width-xl: 1440px;
+
+    --breakpoint-sm: 480px;
+	--breakpoint-md: 768px;
+	--breakpoint-lg: 976px;
+	--breakpoint-xl: 1440px;
+}
+:root{
+    --fa-color:#fff;
+}
+.fa{
+    background-color: var(--fa-color);
+    padding: 5px;
+    font-size: 1.5rem;
+    border-radius: 3px;
+}
+#dot span{
+    border: 3px solid hsl(12, 88%, 59%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: hsl(12, 88%, 59%);
+    position: relative;
+}
+#dot span:nth-child(2){
+    background-color: hsl(227, 12%, 61%);
+    border: 3px solid hsl(227, 12%, 61%);
+}
+#dot span::before{
+    position: absolute;
+    left: -15px;
+    top:-3px;
+    content: '';
+    border: 3px solid hsl(12, 88%, 59%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: hsl(12, 88%, 59%);
+}
+
+.hamburger{
+    width: 24px;
+    height: 24px;
+    position: relative;
+    transition: all .2s ease;
+    cursor: pointer;
+}
+.hamburger-top,
+.hamburger-middle,
+.hamburger-bottom{
+    width: 24px;
+    height: 2px;
+    position: absolute;
+    transform: translateY(6px);
+    top: 0;
+    left: 0;
+    background-color:  hsl(228, 39%, 23%);
+    transition: all .5s ease;
+}
+.hamburger-middle{
+    transform: translateY(12px);
+}
+.hamburger-bottom{
+    transform: translateY(18px);
+}
+.open{
+    transform: rotate(90deg);
+    margin-top: 12px;
+}
+.open .hamburger-top{
+    transform: rotate(45deg) translateY(6px) translate(6px);
+}
+.open .hamburger-middle{
+    display: none;
+}
+.open .hamburger-bottom{
+    transform: rotate(-45deg) translateY(6px) translate(-6px);
+}
+
+@media screen and (max-width:600px) {
+    #dot span{
+        width: 6px;
+        height: 6px;
+    }
+    #dot span::before{
+        left: -15px;
+        width: 6px;
+        height: 6px;
+    }
+}
